@@ -58,6 +58,14 @@ describe("zonedWallTimeToUtcIso", () => {
     );
     expect(utc).toBe("2025-11-02T05:30:00.000Z");
   });
+
+  it("chooses the earlier occurrence in a European fall-back transition", () => {
+    const parts = { year: 2025, month: 10, day: 26, hour: 2, minute: 30 };
+    const utc = zonedWallTimeToUtcIso(parts, "Europe/Vienna");
+
+    expect(utc).toBe("2025-10-26T00:30:00.000Z");
+    expect(wallTimePartsInZone(utc, "Europe/Vienna")).toEqual(parts);
+  });
 });
 
 describe("wallTimePartsInZone", () => {
